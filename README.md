@@ -7,9 +7,10 @@ dependency tree. Foundation only, no other dependencies.
 
 - `BuildWorkflowInput`: everything a build workflow needs, including the S3 targets for the build log and the
   documentation.
-- `BuildPlatform`: the platforms the server builds for, with the raw values it stores.
+  The platform and the Swift version are plain strings (`"linux"`, `"6.1"`), because the build service has no fixed
+  list of either.
 - `BuildStorageLayout`: the build log key and the documentation folder in S3, as the server reads them.
-- `BuildQueueRouting`: a default task queue plus a per-platform map.
+- `BuildQueueRouting`: a default task queue plus a map from platform name to task queue.
 - `BuildSearchAttribute` and `BuildState`: the Temporal search attributes the server counts pending and running
   builds with.
 

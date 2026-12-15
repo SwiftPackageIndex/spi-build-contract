@@ -14,14 +14,14 @@
 
 public struct BuildQueueRouting: Sendable, Equatable {
     public let defaultQueue: String
-    public let queues: [BuildPlatform: String]
+    public let queues: [String: String]
 
-    public init(defaultQueue: String, queues: [BuildPlatform: String]) {
+    public init(defaultQueue: String, queues: [String: String]) {
         self.defaultQueue = defaultQueue
         self.queues = queues
     }
 
-    public func queue(for platform: BuildPlatform) -> String {
+    public func queue(for platform: String) -> String {
         queues[platform] ?? defaultQueue
     }
 }

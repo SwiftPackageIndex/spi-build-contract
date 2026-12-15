@@ -22,12 +22,6 @@ import Testing
 
     private let buildId = UUID(uuidString: "11111111-2222-3333-4444-555555555555")!
 
-    @Test func platformRawValuesAreTheOnesTheServerStores() {
-        #expect(BuildPlatform.allCases.map(\.rawValue).sorted() == [
-            "android", "ios", "linux", "macos-spm", "macos-xcodebuild", "tvos", "visionos", "wasm", "watchos",
-        ])
-    }
-
     @Test func logKeyIsTheLogIdWithALogSuffix() {
         #expect(BuildStorageLayout.logKey(logId: buildId) == "11111111-2222-3333-4444-555555555555.log")
     }
@@ -51,14 +45,14 @@ import Testing
     }
 
     @Test func routingUsesTheMappedQueueAndFallsBackToTheDefault() {
-        let routing = BuildQueueRouting(defaultQueue: "spi-build", queues: [.iOS: "spi-build-macos"])
-        #expect(routing.queue(for: .iOS) == "spi-build-macos")
-        #expect(routing.queue(for: .linux) == "spi-build")
+        let routing = BuildQueueRouting(defaultQueue: "spi-build", queues: ["ios": "spi-build-macos"])
+        #expect(routing.queue(for: "ios") == "spi-build-macos")
+        #expect(routing.queue(for: "linux") == "spi-build")
     }
 
     @Test func routingWithNoMappingSendsEverythingToTheDefaultQueue() {
         let routing = BuildQueueRouting(defaultQueue: "spi-build", queues: [:])
-        #expect(BuildPlatform.allCases.allSatisfy { routing.queue(for: $0) == "spi-build" })
+        #expect(["ios", "linux", "a-platform-added-later"].allSatisfy { routing.queue(for: $0) == "spi-build" })
     }
 
     @Test func docsTargetAcceptsOnlyItsOwnBucketAndFolder() {
@@ -99,12 +93,12 @@ private extension BuildWorkflowInput {
               owner: "apple",
               repository: "swift-nio",
               packageName: "swift-nio",
-              platform: .linux,
-              swiftVersion: .init(major: 6, minor: 1),
+              platform: "linux",
+              swiftVersion: "6.1",
               timeoutMinutes: 15,
               logTarget: .init(bucket: "spi-dev-logs", region: "us-west-2", key: "\(buildId.uuidString).log"),
               docsTarget: .init(bucket: "spi-dev-docs", region: "us-west-2", folder: "apple/swift-nio/1.0.0"))
     }
 
-    static let sampleJSON = #"{"buildId":"11111111-2222-3333-4444-555555555555","cloneURL":"https://github.com/apple/swift-nio.git","docsTarget":{"bucket":"spi-dev-docs","folder":"apple/swift-nio/1.0.0","region":"us-west-2"},"logTarget":{"bucket":"spi-dev-logs","key":"11111111-2222-3333-4444-555555555555.log","region":"us-west-2"},"owner":"apple","packageName":"swift-nio","platform":"linux","reference":"1.0.0","repository":"swift-nio","swiftVersion":{"major":6,"minor":1},"timeoutMinutes":15,"versionId":"AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE"}"#
+    static let sampleJSON = #"{"buildId":"11111111-2222-3333-4444-555555555555","cloneURL":"https://github.com/apple/swift-nio.git","docsTarget":{"bucket":"spi-dev-docs","folder":"apple/swift-nio/1.0.0","region":"us-west-2"},"logTarget":{"bucket":"spi-dev-logs","key":"11111111-2222-3333-4444-555555555555.log","region":"us-west-2"},"owner":"apple","packageName":"swift-nio","platform":"linux","reference":"1.0.0","repository":"swift-nio","swiftVersion":"6.1","timeoutMinutes":15,"versionId":"AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE"}"#
 }

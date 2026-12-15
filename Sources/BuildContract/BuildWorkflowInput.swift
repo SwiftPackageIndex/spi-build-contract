@@ -16,16 +16,6 @@ import Foundation
 
 
 public struct BuildWorkflowInput: Codable, Sendable, Equatable {
-    public struct SwiftVersion: Codable, Sendable, Equatable {
-        public let major: Int
-        public let minor: Int
-
-        public init(major: Int, minor: Int) {
-            self.major = major
-            self.minor = minor
-        }
-    }
-
     public struct LogTarget: Codable, Sendable, Equatable {
         public let bucket: String
         public let region: String
@@ -61,8 +51,8 @@ public struct BuildWorkflowInput: Codable, Sendable, Equatable {
     public let owner: String
     public let repository: String
     public let packageName: String
-    public let platform: BuildPlatform
-    public let swiftVersion: SwiftVersion
+    public let platform: String
+    public let swiftVersion: String
     public let timeoutMinutes: Int
     public let logTarget: LogTarget
     public let docsTarget: DocsTarget
@@ -74,8 +64,8 @@ public struct BuildWorkflowInput: Codable, Sendable, Equatable {
                 owner: String,
                 repository: String,
                 packageName: String,
-                platform: BuildPlatform,
-                swiftVersion: SwiftVersion,
+                platform: String,
+                swiftVersion: String,
                 timeoutMinutes: Int,
                 logTarget: LogTarget,
                 docsTarget: DocsTarget) {
