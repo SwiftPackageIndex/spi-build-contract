@@ -1,4 +1,4 @@
-# spi-spbs-contract
+# spi-build-contract
 
 The types the Swift Package Index server and its build worker share, so neither has to depend on the other's
 dependency tree. Foundation only, no other dependencies.
@@ -23,5 +23,5 @@ breaking an older worker. Changes are released as tags; the server and the worke
 swift test
 ```
 
-The server can build against a checkout of this package instead of a tag: set `SPI_SPBS_CONTRACT_PATH` to its
-path (the directory must be named `spi-spbs-contract`). See the server's `Package.swift`.
+The server can build against a checkout of this package instead of a tag: set `SPI_BUILD_CONTRACT_PATH` to its
+path (the directory must be named `spi-build-contract`). See the server's `Package.swift`.
