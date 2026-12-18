@@ -17,7 +17,7 @@
 import PackageDescription
 
 let package = Package(
-    name: "spi-spbs-contract",
+    name: "spi-build-contract",
     platforms: [
         .macOS(.v13)
     ],
